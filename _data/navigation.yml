@@ -1,16 +1,16 @@
 # main links links
 main:
   - title: "Education"
-    url: "/#-education"
+    url: "#-education"
     
   - title: "Publications"
-    url: "/#-publications"
+    url: "#-publications"
     
   - title: "Internships and Collaboration"
-    url: "/#-internships-and-collaboration"
+    url: "#-internships-and-collaboration"
     
   - title: "Honors and Awards"
-    url: "/#-honors-and-awards"
+    url: "#-honors-and-awards"
 
 
 

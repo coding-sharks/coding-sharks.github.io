@@ -165,6 +165,11 @@ My research focuses on speech large language models (Speech LLMs) and reinforcem
   <li><span>Outstanding Class President Honors of Jinan University</span><span class="date">11/2024</span></li>
 </ul>
 
-<p class="site-thanks">Thanks for the template of <a href="https://github.com/RayeRen/acad-homepage.github.io">Yi Ren</a></p>
-
-<script type="text/javascript" id="clstr_globe" src="//clustrmaps.com/globe.js?d=cDVi8K_5uxZb7qOQoecqDEUueljn-YXXEm5tPqAd0v0"></script>
+<div id="visitor-globe" class="vglobe">
+  <svg role="img" aria-label="Globe showing where visitors come from"></svg>
+  <div class="vglobe__caption">Loading visitor stats…</div>
+  <div class="vglobe__tip"></div>
+</div>
+<script src="assets/vendor/d3.v7.9.0.min.js"></script>
+<script src="assets/vendor/topojson-client.v3.1.0.min.js"></script>
+<script src="assets/js/visitor-globe.js"></script>
