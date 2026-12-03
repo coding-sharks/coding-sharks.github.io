@@ -22,6 +22,8 @@ redirect_from:
   <figcaption style="font-size:12px; color:#888; text-align:right; margin-top:4px;">Planetary Nebula NGC 5189 · Credit: <a href="https://esahubble.org/images/heic1220a/" target="_blank" rel="noopener">NASA, ESA and the Hubble Heritage Team (STScI/AURA)</a>, CC BY 4.0; cropped</figcaption>
 </figure>
 
+# 👋 About Me
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;I am currently a final-year Master's student at the College of Computing and Data Science, Nanyang Technological University (NTU), supervised by Prof. [Eng Siong Chng](https://scholar.google.com/citations?hl=en&user=FJodrCcAAAAJ). Before that, I received my B.Eng. in Computer Science and Technology from Jinan University in 2025, through an English-taught program.
 
 My research focuses on speech large language models (Speech LLMs) and reinforcement learning (RL), with an emphasis on controllable and expressive speech generation and full-duplex spoken dialogue. My recent work covers interruption and backchannel handling in full-duplex speech models, paralinguistic-aware ASR, and expressive speech editing. My long-term goal is to build paralinguistic-aware spoken dialogue systems that listen, respond, and express themselves as naturally as humans do.
