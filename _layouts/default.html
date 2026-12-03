@@ -9,10 +9,15 @@ layout: compress
     {% include head/custom.html %}
   </head>
 
-  <body>
+  <body{% if page.url == "/" %} class="has-cover"{% endif %}>
 
     {% include browser-upgrade.html %}
     {% include masthead.html %}
+    {% if page.url == "/" %}
+    <div class="site-cover" role="img" aria-label="Planetary Nebula NGC 5189, imaged by the Hubble Space Telescope">
+      <span class="site-cover__credit" tabindex="0" aria-label="Image credit">i<span>Planetary Nebula NGC 5189 · Credit: <a href="https://esahubble.org/images/heic1220a/" target="_blank" rel="noopener">NASA, ESA and the Hubble Heritage Team (STScI/AURA)</a>, CC BY 4.0; cropped</span></span>
+    </div>
+    {% endif %}
 
     <div id="main" role="main">
       {% include sidebar.html %}

@@ -107,3 +107,68 @@ h1:before, .anchor:before {
     background-color: #00369f;
     font-size: .8em;
 }
+/* ===== NGC 5189 cover (homepage) ===== */
+.site-cover {
+  position: relative;
+  height: 150px;
+  background: #05070f url("../../images/ngc5189-banner.jpg") center 45% / cover no-repeat;
+}
+.site-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0) 60%, rgba(0,0,0,.3));
+  pointer-events: none;
+}
+.site-cover__credit {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  z-index: 2;
+  width: 18px;
+  height: 18px;
+  line-height: 18px;
+  text-align: center;
+  font: italic 700 12px/17px Georgia, "Times New Roman", serif;
+  color: rgba(255,255,255,.55);
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 50%;
+  cursor: pointer;
+  user-select: none;
+}
+.site-cover__credit:hover, .site-cover__credit:focus { color: #fff; border-color: rgba(255,255,255,.8); outline: none; }
+.site-cover__credit span {
+  display: none;
+  position: absolute;
+  right: 0;
+  bottom: 24px;
+  width: max-content;
+  max-width: 78vw;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: rgba(10,12,22,.88);
+  color: #e8ebf5;
+  font: 400 11px/1.4 -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+}
+.site-cover__credit span a { color: #9ec5ff; }
+.site-cover__credit:hover span, .site-cover__credit:focus span, .site-cover__credit:focus-within span { display: block; }
+.has-cover #main { margin-top: 0; }
+.has-cover .sidebar .author__avatar img {
+  border: 4px solid #fff;
+  padding: 0;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(0,0,0,.22);
+}
+@media (max-width: 1023px) {
+  .has-cover .sidebar div.author__avatar { transform: translateY(-26px); position: relative; z-index: 3; }
+  .has-cover .sidebar { margin-bottom: 0; }
+}
+@media (min-width: 1024px) {
+  .site-cover { height: 240px; }
+  .has-cover .sidebar { top: 170px; }
+  .has-cover .sidebar div.author__avatar { transform: translateY(-80px); margin-bottom: -80px; position: relative; z-index: 3; }
+  .has-cover .page { padding-top: 1.2em; }
+}
