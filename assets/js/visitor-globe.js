@@ -84,8 +84,9 @@
     if (!s) { cap.innerHTML = "Visitor stats are unavailable right now."; return; }
     counts = s.countries || {}; delete counts.XX;
     var nc = Object.keys(counts).length;
-    cap.innerHTML = "<b>" + fmt(s.total) + "</b> visits · <b>" + fmt(s.visitors) + "</b> visitors · <b>" + fmt(nc) +
-      "</b> countries/regions<span>since " + (s.since || "") + "</span>";
+    var pl = function (n, one, many) { return "<b>" + fmt(n) + "</b> " + (n === 1 ? one : many); };
+    cap.innerHTML = pl(s.total, "visit", "visits") + " · " + pl(s.visitors, "visitor", "visitors") + " · " +
+      pl(nc, "country/region", "countries/regions") + "<span>since " + (s.since || "") + "</span>";
     if (features.length) paint();
   }
 
