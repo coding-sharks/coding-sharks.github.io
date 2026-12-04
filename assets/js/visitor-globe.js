@@ -81,7 +81,7 @@
   }
 
   function setStats(s) {
-    if (!s) { cap.innerHTML = "Visitor stats are unavailable right now."; return; }
+    if (!s) { cap.style.display = "none"; return; }  // API unreachable (e.g. workers.dev blocked): keep the globe, drop the numbers
     counts = s.countries || {}; delete counts.XX;
     var nc = Object.keys(counts).length;
     var pl = function (n, one, many) { return "<b>" + fmt(n) + "</b> " + (n === 1 ? one : many); };
@@ -114,9 +114,15 @@
     paint();
   });
 
-  fetch(API + "/hit", { method: "POST", mode: "cors" })
-    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-    .catch(function () { return fetch(API + "/stats").then(function (r) { return r.json(); }); })
+  // give up quickly when the API host is silently dropped instead of hanging on "Loading…"
+  function get(path, opt) {
+    var ac = window.AbortController ? new AbortController() : null;
+    if (ac) setTimeout(function () { ac.abort(); }, 8000);
+    opt = opt || {}; if (ac) opt.signal = ac.signal;
+    return fetch(API + path, opt).then(function (r) { if (!r.ok) throw 0; return r.json(); });
+  }
+  get("/hit", { method: "POST", mode: "cors" })
+    .catch(function (e) { if (e && e.name === "AbortError") throw e; return get("/stats"); })
     .then(setStats)
     .catch(function () { setStats(null); });
 })();
